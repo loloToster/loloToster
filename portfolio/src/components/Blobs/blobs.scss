@@ -1,12 +1,45 @@
+@use "sass:map";
 @use "sass:list";
+@use "@/styles/breakpoints.scss" as bp;
 
 .blobs {
   height: 100%;
   width: 100%;
+  overflow: hidden;
 
   svg {
     height: 100%;
     width: 100%;
+    display: none;
+
+    $keys: map.keys(bp.$breakpoints);
+    $len: list.length($keys);
+
+    @for $i from 1 through $len {
+      $current: list.nth($keys, $i);
+
+      @if $i == 1 {
+        $next: list.nth($keys, $i + 1);
+        @include bp.screen-down($next) {
+          &.#{$current} {
+            display: block;
+          }
+        }
+      } @else if $i == $len {
+        @include bp.screen-up($current) {
+          &.#{$current} {
+            display: block;
+          }
+        }
+      } @else {
+        $next: list.nth($keys, $i + 1);
+        @include bp.screen-between($current, $next) {
+          &.#{$current} {
+            display: block;
+          }
+        }
+      }
+    }
   }
 
   circle {
