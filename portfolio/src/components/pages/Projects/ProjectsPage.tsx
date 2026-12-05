@@ -2,10 +2,21 @@ import "./projects-page.scss"
 
 import skills from "@/assets/skills.json"
 
+import blindImg from "@/assets/smarthome/blind.png"
+import ledsImg from "@/assets/smarthome/leds.png"
+import lightImg from "@/assets/smarthome/light.png"
+import mpptImg from "@/assets/smarthome/mppt.png"
+import plugImg from "@/assets/smarthome/plug.png"
+import radiatorImg from "@/assets/smarthome/radiator.png"
+import ghIntegrationImg from "@/assets/smarthome/googlehome.png"
+import pcImg from "@/assets/smarthome/pc.png"
+import garageImg from "@/assets/smarthome/garage.png"
+
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "react-router-dom"
 
 import PageBase from "@/components/PageBase/PageBase"
+import ImgSlider from "@/components/ImgSlider/ImgSlider"
 
 import NexumGraph from "./graphics/NexumGraph"
 import CamGraph from "./graphics/CamGraph"
@@ -61,7 +72,31 @@ const projects: ProjectsI[] = [
     title: "My SmartHome",
     skills: ["Microcontrollers", "Raspberry Pi", "Fusion360"],
     DynamicDescription() {
-      return <div>Collection of my custom-made devices:</div>
+      return (
+        <div
+          style={{
+            flexDirection: "column",
+            height: "100%",
+            minHeight: "200px",
+          }}
+        >
+          <div>Collection of my custom-made devices:</div>
+          <ImgSlider
+            images={[
+              { src: radiatorImg, title: "Smart Radiator Controller" },
+              { src: ledsImg, title: "Smart LEDs" },
+              { src: lightImg, title: "Smart Lighting" },
+              { src: ghIntegrationImg, title: "Google Home Integration" },
+              { src: plugImg, title: "Smart Plug" },
+              { src: blindImg, title: "Smart Roller Blinds" },
+              { src: garageImg, title: "Smart Garage Door" },
+              { src: mpptImg, title: "MPPT Monitor" },
+              { src: pcImg, title: "Smart PC Power Switch" },
+              { src: "", title: "House Control Panel" },
+            ]}
+          />
+        </div>
+      )
     },
   },
   {

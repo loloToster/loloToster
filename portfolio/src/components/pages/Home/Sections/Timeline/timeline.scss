@@ -237,13 +237,24 @@ $color4: #ef4444;
 
     h2 {
       font-size: 1.2rem;
-      margin-bottom: 4px;
       color: var(--color);
     }
 
     span {
+      display: block;
       font-size: 0.9rem;
       color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-blue);
+
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 

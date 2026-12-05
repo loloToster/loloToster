@@ -1,5 +1,6 @@
 import "./timeline.scss"
 import { motion } from "framer-motion"
+import { Link } from "react-router-dom"
 import SectionHeading from "@/components/SectionHeading/SectionHeading"
 import ActionBtn from "@/components/ActionBtn/ActionBtn"
 
@@ -10,6 +11,7 @@ const elements = [
     time: "2017 - Present",
     description:
       "Developing diverse open-source projects, ranging from responsive web applications to complex home automation platforms. This involves designing custom IoT solutions, integrating 3D-printed components with electronics, programming microcontrollers, and managing servers.",
+    more: "/about#open-source-engineer",
   },
   {
     color: "#f59e0b",
@@ -17,6 +19,7 @@ const elements = [
     time: "2024 - Present",
     description:
       "Studying Automation and Robotization of Production Processes, focusing on mechanical engineering, practical robotics, and end-to-end mechatronics projects.",
+    more: "/about#warsaw-uni-of-tech",
   },
   {
     color: "#0ea5e9",
@@ -24,6 +27,7 @@ const elements = [
     time: "2022 - 2023",
     description:
       "Designed, refactored, and improved code for enterprise-level commercial platforms, including sales and order management systems for automotive dealers.",
+    more: "/about#csh",
   },
   {
     color: "#ef4444",
@@ -31,6 +35,7 @@ const elements = [
     time: "2026",
     description:
       "Completed a student internship where I programmed and connected PLCs, controlled XPlanar systems, and learned professional industrial automation workflows.",
+    more: "/about#beckhoff",
   },
 ]
 
@@ -54,6 +59,7 @@ function Cloud({
       <h2>{elements[idx].title}</h2>
       <span>{elements[idx].time}</span>
       <p>{elements[idx].description}</p>
+      <Link to={elements[idx].more}>Learn More ↗</Link>
     </motion.div>
   )
 }

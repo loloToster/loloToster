@@ -67,7 +67,7 @@
         font-weight: bold;
       }
 
-      div {
+      & > div {
         display: flex;
 
         @include bp.screen-down("md") {

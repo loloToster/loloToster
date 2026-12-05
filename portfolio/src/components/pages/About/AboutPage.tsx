@@ -1,5 +1,8 @@
 import "./about-page.scss"
 
+import { useEffect } from "react"
+import { useLocation } from "react-router-dom"
+
 import loloTosterImage from "@/assets/lolotoster.png"
 import leonImage from "@/assets/leon.jpg"
 
@@ -9,6 +12,16 @@ import SectionHeading from "@/components/SectionHeading/SectionHeading"
 
 function AboutPage() {
   const { dark } = useTheme()
+  const { hash, pathname } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      const element = document.getElementById(hash.slice(1))
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" })
+      }
+    }
+  }, [hash, pathname])
 
   return (
     <PageBase
@@ -21,7 +34,7 @@ function AboutPage() {
         <SectionHeading text="Experience" />
         <div className="exp">
           <div className="exp__title">
-            <h2 className="exp__title__name">
+            <h2 id="open-source-engineer" className="exp__title__name">
               Open-Source
               <br /> Engineer
             </h2>
@@ -43,7 +56,9 @@ function AboutPage() {
             problems through open, accessible engineering.
           </div>
           <div className="exp__title">
-            <h2 className="exp__title__name">Cloudsofthouse</h2>
+            <h2 id="warsaw-uni-of-tech" className="exp__title__name">
+              Cloudsofthouse
+            </h2>
             <div className="exp__title__time">2022 - 2023</div>
           </div>
           <div className="exp__desc">
@@ -64,7 +79,7 @@ function AboutPage() {
             skills.
           </div>
           <div className="exp__title">
-            <h2 className="exp__title__name">
+            <h2 id="csh" className="exp__title__name">
               Warsaw University
               <br /> of Technology
             </h2>
@@ -82,7 +97,9 @@ function AboutPage() {
             complements my software background.
           </div>
           <div className="exp__title">
-            <h2 className="exp__title__name">Beckhoff</h2>
+            <h2 id="beckhoff" className="exp__title__name">
+              Beckhoff
+            </h2>
             <div className="exp__title__time">2026</div>
           </div>
           <div className="exp__desc">
