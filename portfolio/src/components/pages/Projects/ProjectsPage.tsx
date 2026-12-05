@@ -11,6 +11,7 @@ import radiatorImg from "@/assets/smarthome/radiator.png"
 import ghIntegrationImg from "@/assets/smarthome/googlehome.png"
 import pcImg from "@/assets/smarthome/pc.png"
 import garageImg from "@/assets/smarthome/garage.png"
+import panelImg from "@/assets/smarthome/panel.png"
 
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "react-router-dom"
@@ -92,7 +93,7 @@ const projects: ProjectsI[] = [
               { src: garageImg, title: "Smart Garage Door" },
               { src: mpptImg, title: "MPPT Monitor" },
               { src: pcImg, title: "Smart PC Power Switch" },
-              { src: "", title: "House Control Panel" },
+              { src: panelImg, title: "House Control Panel" },
             ]}
           />
         </div>
