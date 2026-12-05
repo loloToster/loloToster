@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react"
-import { ThemeContext } from "./useTheme"
+import themedTexts from "@/assets/texts.json"
+import { ThemeContext } from "."
+
+type ThemedText =
+  | { dark: string; light: string; shared: undefined }
+  | { dark: undefined; light: undefined; shared: string }
 
 function ThemeContextProvider(props: { children: React.ReactNode }) {
   const [dark, setDark] = useState(
@@ -16,6 +21,16 @@ function ThemeContextProvider(props: { children: React.ReactNode }) {
       value={{
         dark,
         setDark,
+        getThemedText(textName, ...params) {
+          const texts = themedTexts[textName] as ThemedText
+          let text = (
+            texts.shared ? texts.shared : texts[dark ? "dark" : "light"]
+          ) as string
+
+          params.forEach(param => (text = text.replace("%$%", param)))
+
+          return text
+        },
       }}
     >
       <div className={dark ? "dark-theme" : "light-theme"}>

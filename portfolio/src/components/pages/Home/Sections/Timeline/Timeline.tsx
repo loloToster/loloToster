@@ -1,40 +1,46 @@
 import "./timeline.scss"
+
 import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
+
+import { useTheme, type ThemedTextKey } from "@/contexts/theme"
+
 import SectionHeading from "@/components/SectionHeading/SectionHeading"
 import ActionBtn from "@/components/ActionBtn/ActionBtn"
 
-const elements = [
+const elements: Array<{
+  color: string
+  title: ThemedTextKey
+  time: ThemedTextKey
+  description: ThemedTextKey
+  more: string
+}> = [
   {
     color: "#10b981",
-    title: "Open-Source Engineer",
-    time: "2017 - Present",
-    description:
-      "Developing diverse open-source projects, ranging from responsive web applications to complex home automation platforms. This involves designing custom IoT solutions, integrating 3D-printed components with electronics, programming microcontrollers, and managing servers.",
+    title: "osEngTitle",
+    time: "osEngTime",
+    description: "osEngShortDesc",
     more: "/about#open-source-engineer",
   },
   {
     color: "#f59e0b",
-    title: "Warsaw\u00A0University of\u00A0Technology",
-    time: "2024 - Present",
-    description:
-      "Studying Automation and Robotization of Production Processes, focusing on mechanical engineering, practical robotics, and end-to-end mechatronics projects.",
+    title: "uniTitle",
+    time: "uniTime",
+    description: "uniShortDesc",
     more: "/about#warsaw-uni-of-tech",
   },
   {
     color: "#0ea5e9",
-    title: "Cloudsofthouse",
-    time: "2022 - 2023",
-    description:
-      "Designed, refactored, and improved code for enterprise-level commercial platforms, including sales and order management systems for automotive dealers.",
+    title: "cshTitle",
+    time: "cshTime",
+    description: "cshShortDesc",
     more: "/about#csh",
   },
   {
     color: "#ef4444",
-    title: "Beckhoff",
-    time: "2026",
-    description:
-      "Completed a student internship where I programmed and connected PLCs, controlled XPlanar systems, and learned professional industrial automation workflows.",
+    title: "beckhoffTitle",
+    time: "beckhoffTime",
+    description: "beckhoffShortDesc",
     more: "/about#beckhoff",
   },
 ]
@@ -48,6 +54,8 @@ function Cloud({
   left?: boolean
   floating?: boolean
 }) {
+  const { getThemedText } = useTheme()
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -56,18 +64,20 @@ function Cloud({
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`timeline__cloud ${floating ? "timeline__cloud--floating" : ""} ${left ? "timeline__cloud--left" : ""} timeline__cloud--${idx}`}
     >
-      <h2>{elements[idx].title}</h2>
-      <span>{elements[idx].time}</span>
-      <p>{elements[idx].description}</p>
+      <h2>{getThemedText(elements[idx].title)}</h2>
+      <span>{getThemedText(elements[idx].time)}</span>
+      <p>{getThemedText(elements[idx].description)}</p>
       <Link to={elements[idx].more}>Learn More ↗</Link>
     </motion.div>
   )
 }
 
 function Timeline() {
+  const { getThemedText } = useTheme()
+
   return (
     <div className="timeline">
-      <SectionHeading text="Career" />
+      <SectionHeading text={getThemedText("homeTimelineHeader")} />
       <div className="timeline__grid">
         <div className="timeline__grid__item timeline__grid__item--dot timeline__grid__item--dot-line timeline__grid__item--dot-line-down">
           <div className="inner"></div>

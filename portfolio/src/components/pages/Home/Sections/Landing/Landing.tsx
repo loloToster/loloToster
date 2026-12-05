@@ -3,13 +3,13 @@ import "./landing.scss"
 import loloTosterImage from "@/assets/lolotoster.png"
 import leonImage from "@/assets/leon.jpg"
 
-import { useTheme } from "@/contexts/theme/useTheme"
+import { useTheme } from "@/contexts/theme"
 import { useThemedGlitch } from "@/hooks/useThemedGlitch"
 
 import ScrollIndicator from "./ScrollIndicator"
 
 function Landing() {
-  const { dark } = useTheme()
+  const { dark, getThemedText } = useTheme()
   const { ref: glitchRef } = useThemedGlitch({ timing: { duration: 6000 } })
 
   return (
@@ -25,14 +25,10 @@ function Landing() {
             ref={glitchRef}
             className={"landing__name" + (dark ? "" : " light")}
           >
-            {dark ? "loloToster" : "Leon"}
+            {getThemedText("name")}
           </span>
         </h1>
-        <p>
-          a young fellow who builds versatile software and custom automated
-          systems. I enjoy developing robust apps and open-source tools, while
-          also tinkering with electronics, robotics, and IoT.
-        </p>
+        <p>{getThemedText("shortDesc")}</p>
       </div>
       <div className="landing__scroll">
         <ScrollIndicator />

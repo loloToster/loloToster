@@ -1,6 +1,6 @@
 import "./home.scss"
 
-import { useTheme } from "@/contexts/theme/useTheme"
+import { useTheme } from "@/contexts/theme"
 import { useIsVisible } from "@/hooks/useIsVisible"
 import Header from "@/components/Header/Header"
 import Matrix from "@/components/Matrix/Matrix"

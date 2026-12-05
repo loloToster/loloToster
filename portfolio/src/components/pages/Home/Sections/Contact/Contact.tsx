@@ -1,12 +1,15 @@
 import "./contact.scss"
+import { useTheme } from "@/contexts/theme"
 import SectionHeading from "@/components/SectionHeading/SectionHeading"
 import ActionBtn from "@/components/ActionBtn/ActionBtn"
 
 function Contact() {
+  const { getThemedText } = useTheme()
+
   return (
     <div className="contact">
-      <SectionHeading text="Get In Touch" />
-      <h2>Let's build something awesome.</h2>
+      <SectionHeading text={getThemedText("homeContactHeader")} />
+      <h2>{getThemedText("homeContactSubtext")}</h2>
       <div className="contact__buttons-wrapper">
         <ActionBtn to="mailto:leon.mazurowski@gmail.com">Email me</ActionBtn>
         <div className="contact__buttons">

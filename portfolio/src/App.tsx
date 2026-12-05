@@ -5,8 +5,7 @@ import { Outlet, ScrollRestoration, useLocation } from "react-router-dom"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Helmet } from "react-helmet"
 
-import ThemeContextProvider from "@/contexts/theme/ThemeProvider"
-import { ThemeContextConsumer } from "@/contexts/theme/useTheme"
+import { ThemeContextProvider, ThemeContextConsumer } from "@/contexts/theme"
 
 import Header from "@/components/Header/Header"
 import Footer from "@/components/Footer/Footer"
@@ -21,14 +20,10 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <ThemeContextProvider>
           <ThemeContextConsumer>
-            {({ dark }) => (
+            {({ dark, getThemedText }) => (
               <>
                 <Helmet>
-                  <title>
-                    {dark
-                      ? ">_ loloToster // sys_online"
-                      : "Leon M. | Fullstack & IoT Engineer"}
-                  </title>
+                  <title>{getThemedText("pageTitle")}</title>
                   <link
                     rel="icon"
                     type="image/x-icon"

@@ -16,6 +16,8 @@ import panelImg from "@/assets/smarthome/panel.png"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "react-router-dom"
 
+import { useTheme } from "@/contexts/theme"
+
 import PageBase from "@/components/PageBase/PageBase"
 import ImgSlider from "@/components/ImgSlider/ImgSlider"
 
@@ -311,13 +313,13 @@ function getSkillColor(skillName: string) {
 }
 
 function ProjectsPage() {
+  const { getThemedText } = useTheme()
+
   return (
     <PageBase
-      accentText="~/projects - [100% SOLO-BUILT]"
+      accentText={getThemedText("projectsBadge")}
       headerText="My projects"
-      descText="A curated look at the things I've made. Every piece of code,
-            circuit, and deployment here was designed and implemented entirely
-            by me. Turning ideas into fully functional, hands-on solutions."
+      descText={getThemedText("projectsPageDesc")}
     >
       <div className="projects-page">
         <div className="projects-page__list">

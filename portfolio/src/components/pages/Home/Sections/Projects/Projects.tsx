@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 
-import { useTheme } from "@/contexts/theme/useTheme"
+import { useTheme } from "@/contexts/theme"
 import { useThemedGlitch } from "@/hooks/useThemedGlitch"
 import SectionHeading from "@/components/SectionHeading/SectionHeading"
 import ActionBtn from "@/components/ActionBtn/ActionBtn"
@@ -31,7 +31,8 @@ const projects: PreviewI[] = [
   {
     img: camImage,
     name: "Cards Against Morality",
-    DynamicDescription: () => {
+    DynamicDescription() {
+      const { getThemedText } = useTheme()
       const { data } = useQuery({
         queryKey: ["cam", "meta"],
         queryFn: () =>
@@ -40,16 +41,14 @@ const projects: PreviewI[] = [
           ),
       })
 
+      const users = data?.users?.toLocaleString("en-US") || "12,000+"
+
       return (
-        <>
-          Responsive, web-based clone of a popular party card game designed for
-          dark humor. With a focus on seamless gameplay, it currently entertains
-          a growing community of{" "}
-          <span>
-            {data?.users?.toLocaleString("en-US") || "12,000+"}&nbsp;users
-          </span>
-          .
-        </>
+        <div
+          dangerouslySetInnerHTML={{
+            __html: getThemedText("projectsCamShort", users),
+          }}
+        ></div>
       )
     },
     link: {
@@ -60,16 +59,16 @@ const projects: PreviewI[] = [
   {
     img: nexumImage,
     name: "Nexum",
-    description: (
-      <>
-        Nexum is a complete custom IoT platform that simplifies building smart
-        devices. It features seamless real-time{" "}
-        <span>
-          communication between phone apps, web interfaces, and microcontrollers
-        </span>{" "}
-        to automate your environment.
-      </>
-    ),
+    DynamicDescription() {
+      const { getThemedText } = useTheme()
+      return (
+        <div
+          dangerouslySetInnerHTML={{
+            __html: getThemedText("projectsNexumShort"),
+          }}
+        ></div>
+      )
+    },
     link: {
       text: "github.com ➚",
       href: "https://github.com/loloToster/Nexum",
@@ -78,7 +77,9 @@ const projects: PreviewI[] = [
   {
     img: owjsImage,
     name: "openweather.js",
-    DynamicDescription: () => {
+    DynamicDescription() {
+      const { getThemedText } = useTheme()
+
       const { data } = useQuery({
         queryKey: ["npm", "openweather-api-node"],
         queryFn: () =>
@@ -89,17 +90,14 @@ const projects: PreviewI[] = [
           ),
       })
 
+      const downloads = data?.downloads?.toLocaleString("en-US") || "500,000+"
+
       return (
-        <>
-          Node.js wrapper that simplifies integrating the OpenWeather API into
-          custom applications. Widely trusted by the developer community, this
-          accessible library boasts an impressive number of{" "}
-          <span>
-            {data?.downloads?.toLocaleString("en-US") || "500,000+"}
-            &nbsp;downloads
-          </span>
-          .
-        </>
+        <div
+          dangerouslySetInnerHTML={{
+            __html: getThemedText("projectsOwShortShort", downloads),
+          }}
+        ></div>
       )
     },
     link: {
@@ -163,7 +161,7 @@ function Preview({
 }
 
 function Projects() {
-  const { dark } = useTheme()
+  const { dark, getThemedText } = useTheme()
   const [thinCounter, setThinCounter] = useState(1)
   const intervalRef = useRef<number>(0)
 
@@ -193,7 +191,7 @@ function Projects() {
 
   return (
     <div className="projects">
-      <SectionHeading text="Featured projects" />
+      <SectionHeading text={getThemedText("homeProjectsHeader")} />
 
       <div className="projects__previews projects__previews--wide">
         {projects.map((project, i) => (

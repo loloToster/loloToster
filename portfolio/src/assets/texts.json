@@ -1,0 +1,130 @@
+{
+  "pageTitle": {
+    "dark": ">_ loloToster // sys_online",
+    "light": "Leon M. | Fullstack & IoT Engineer"
+  },
+  "footerText": {
+    "dark": "Wired and coded by <i>loloToster</i>.",
+    "light": "Built with passion by <i>Leon</i>."
+  },
+  "themeName": {
+    "dark": "glitched // dark",
+    "light": "pro - light"
+  },
+
+  "name": { "dark": "loloToster", "light": "Leon" },
+  "longName": { "dark": "loloToster", "light": "Leon M." },
+  "shortDesc": {
+    "dark": "a young fellow who builds versatile software and custom automated systems. I enjoy developing robust apps and open-source tools, while also tinkering with electronics, robotics, and IoT.",
+    "light": "a software and automation engineer building scalable applications and custom automated systems. I focus on delivering reliable full-stack software alongside end-to-end electronics, robotics, and IoT solutions."
+  },
+
+  "homeProjectsHeader": {
+    "shared": "Featured projects"
+  },
+  "homeSkillsHeader": { "shared": "Cut my teeth on" },
+  "homeTimelineHeader": { "shared": "Career" },
+  "homeContactHeader": { "shared": "Get In Touch" },
+  "homeContactSubtext": {
+    "dark": "Let's make the machines do the work.",
+    "light": "Let's build something awesome."
+  },
+
+  "projectsCamShort": {
+    "shared": "Responsive, web-based clone of a popular party card game designed for dark humor. With a focus on seamless gameplay, it currently entertains a growing community of <b>%$%\u00a0users</b>."
+  },
+  "projectsNexumShort": {
+    "shared": "Nexum is a complete custom IoT platform that simplifies building smart devices. It features seamless real-time <b>communication between phone apps, web interfaces, and microcontrollers</b> to automate your environment."
+  },
+  "projectsOwShortShort": {
+    "shared": "Node.js wrapper that simplifies integrating the OpenWeather API into custom applications. Widely trusted by the developer community, this accessible library boasts an impressive number of <b>%$%\u00a0downloads</b>."
+  },
+
+  "osEngTitle": {
+    "shared": "Open-Source Engineer"
+  },
+  "osEngTitleSplit": {
+    "shared": "Open-Source <br>Engineer"
+  },
+  "osEngTime": {
+    "shared": "2017 - Present"
+  },
+  "osEngShortDesc": {
+    "dark": "Hacking together all kinds of open-source projects, from slick web apps to full home automation setups. Mostly designing custom IoT gear, wiring 3D-printed parts with microcontrollers, and keeping my servers alive.",
+    "light": "Developing diverse open-source projects, ranging from responsive web applications to complex home automation platforms. This involves designing custom IoT solutions, integrating 3D-printed components with electronics, programming microcontrollers, and managing servers."
+  },
+  "osEngLongDesc": {
+    "shared": "Since 2017, I have been building and maintaining a wide variety of open-source projects, sharing my work with the developer community. My projects span the entire tech stack—from responsive web applications and mobile apps to practical Python scripts and Node.js libraries. Beyond pure software, I specialize in designing full-scale custom automation systems from the ground up. This involves programming microcontrollers like ESPs and Arduinos, wiring electronics, and designing custom 3D-printed mechanical parts to bring hardware and software together. Alongside development, I manage my own servers and infrastructure to keep my public tools and home automation platforms running reliably. Whether it is a quick utility or a complete IoT ecosystem, I enjoy solving real-world problems through open, accessible engineering."
+  },
+  "cshTitle": {
+    "shared": "Cloudsofthouse"
+  },
+  "cshTime": {
+    "shared": "2022 - 2023"
+  },
+  "cshShortDesc": {
+    "dark": "Shipped new features, untangled legacy code, and kept things running across a variety of commercial web apps, from enterprise client tools to platforms for automotive dealers.",
+    "light": "Designed, refactored, and improved code across a wide range of commercial web applications, spanning custom business platforms as well as sales and order systems for automotive dealers."
+  },
+  "cshLongDesc": {
+    "shared": "As a Fullstack Developer at Cloudsofthouse, I worked on enterprise-level commercial platforms for major automotive brands, including a sales offers system for Isuzu and a parts order management platform for SsangYong dealers. My day-to-day responsibilities involved designing new features, troubleshooting complex bugs, and refactoring existing codebases to improve performance and maintainability. Working in an international environment with colleagues abroad taught me how to communicate clearly across teams and directly with clients to turn business requirements into reliable software. At the same time, the role demanded a high level of autonomy—I frequently had to take ownership of tasks, solve technical roadblocks independently, and deliver production-ready code on my own. It was a formative experience that sharpened both my collaborative and self-directed engineering skills."
+  },
+  "uniTitle": {
+    "shared": "Warsaw\u00a0University of\u00a0Technology"
+  },
+  "uniTitleSplit": {
+    "shared": "Warsaw\u00a0University <br>of\u00a0Technology"
+  },
+  "uniTime": {
+    "shared": "2024 - Present"
+  },
+  "uniShortDesc": {
+    "dark": "Studying Automation and Robotization of Production Processes, getting hands-on with mechanical design, industrial robots, and end-to-end mechatronics builds.",
+    "light": "Studying Automation and Robotization of Production Processes, focusing on mechanical engineering, practical robotics, and end-to-end mechatronics projects."
+  },
+  "uniLongDesc": {
+    "shared": "I am currently studying Automation and Robotization of Production Processes (AiRPP) at the Faculty of Mechanical and Industrial Engineering. My coursework bridges the gap between mechanics and intelligent control—focusing on industrial robotics, programming PLCs and controllers, and designing end-to-end mechatronics systems. Beyond the theory, I am learning how to integrate mechanical hardware, sensors, and control software into cohesive, automated production lines, building a solid engineering foundation that complements my software background."
+  },
+  "beckhoffTitle": {
+    "shared": "Beckhoff"
+  },
+  "beckhoffTime": {
+    "shared": "2026"
+  },
+  "beckhoffShortDesc": {
+    "dark": "Did an internship where I wired up and coded PLCs, made XPlanar levitating movers glide around, and saw how industrial automation works in the real world.",
+    "light": "Completed a student internship where I programmed and connected PLCs, controlled XPlanar systems, and learned professional industrial automation workflows."
+  },
+  "beckhoffLongDesc": {
+    "shared": "During my student internship at Beckhoff, I gained hands-on experience inside a leading industrial automation company and saw firsthand how professional engineering workflows operate at scale. I completed three specialized trainings covering PLC programming, industrial safety, and motion control, spending most of my time working within the TwinCAT environment to tackle practical technical tasks. One of the highlights was getting to connect to and write simple control programs for an XPlanar system—Beckhoff's magnetically levitating planar motor platform. Overall, I learned a tremendous amount about real-world industrial control and modern automation standards, and my coordinator recognized me as a highly capable and skilled intern able to pick up complex engineering tools quickly."
+  },
+
+  "contactBadge": {
+    "dark": "~/contact - [OPEN TO COLLAB]",
+    "light": "Open to opportunities"
+  },
+  "projectsBadge": {
+    "dark": "~/projects - [100% SOLO-BUILT]",
+    "light": "Independently engineered"
+  },
+  "aboutBadge": {
+    "dark": "~/about - [QUICK OVERVIEW]",
+    "light": "Background & experience"
+  },
+
+  "projectsPageDesc": {
+    "shared": "A curated look at the things I've made. Every piece of code, circuit, and deployment here was designed and implemented entirely by me. Turning ideas into fully functional, hands-on solutions."
+  },
+  "contactPageDesc": {
+    "shared": "Got an idea that needs clean code, custom hardware, or both? Whether it's a full-stack build, an IoT project, or a question about my open-source tools, my inbox is open. Turning concepts into working software and circuits."
+  },
+
+  "notFoundTop": {
+    "dark": "// I swear this page worked on my local machine.",
+    "light": "Sorry. It seems like this page does not exist."
+  },
+  "notFoundBottom": {
+    "dark": "Let's get you back home.",
+    "light": "Let's route you back home."
+  }
+}

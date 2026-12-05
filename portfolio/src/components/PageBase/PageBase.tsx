@@ -1,6 +1,6 @@
 import "./page-base.scss"
 import { useEffect } from "react"
-import { useTheme } from "@/contexts/theme/useTheme"
+import { useTheme } from "@/contexts/theme"
 import { useThemedGlitch } from "@/hooks/useThemedGlitch"
 
 function PageBase({

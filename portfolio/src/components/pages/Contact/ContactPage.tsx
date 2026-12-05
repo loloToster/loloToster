@@ -1,7 +1,7 @@
 import "./contact-page.scss"
 
 import { useEffect, useState } from "react"
-import { useTheme } from "@/contexts/theme/useTheme"
+import { useTheme } from "@/contexts/theme"
 import PageBase from "@/components/PageBase/PageBase"
 import ActionBtn from "@/components/ActionBtn/ActionBtn"
 import WarsawMap from "./WarsawMap"
@@ -22,7 +22,7 @@ function getTimeOfDay(date: Date, timeZone: string) {
 }
 
 function ContactPage() {
-  const { dark } = useTheme()
+  const { getThemedText } = useTheme()
 
   const timeZone = "Europe/Warsaw"
   const [time, setTime] = useState(() => new Date())
@@ -43,9 +43,9 @@ function ContactPage() {
 
   return (
     <PageBase
-      accentText="~/contact - [OPEN TO COLLAB]"
+      accentText={getThemedText("contactBadge")}
       headerText="Get In Touch"
-      descText="Got an idea that needs clean code, custom hardware, or both? Whether it's a full-stack build, an IoT project, or a question about my open-source tools, my inbox is open. Turning concepts into working software and circuits."
+      descText={getThemedText("contactPageDesc")}
     >
       <div className="contact-page">
         <div className="contact-page__left">
@@ -111,7 +111,7 @@ function ContactPage() {
           <div className="contact-page__map">
             <WarsawMap>
               <div className="contact-page__map__pin">
-                {dark ? "loloToster" : "Leon"}
+                {getThemedText("name")}
               </div>
             </WarsawMap>
           </div>

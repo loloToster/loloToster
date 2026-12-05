@@ -1,14 +1,14 @@
 import "./not-found.scss"
 
 import { useThemedGlitch } from "@/hooks/useThemedGlitch"
-import { useTheme } from "@/contexts/theme/useTheme"
+import { useTheme } from "@/contexts/theme"
 
 import ActionBtn from "@/components/ActionBtn/ActionBtn"
 import Matrix from "@/components/Matrix/Matrix"
 import Blobs, { type BlobsI } from "@/components/Blobs/Blobs"
 
 function NotFound() {
-  const { dark } = useTheme()
+  const { dark, getThemedText } = useTheme()
   const { ref: glitchRef } = useThemedGlitch()
 
   const blobs: BlobsI = {
@@ -42,19 +42,11 @@ function NotFound() {
       {dark ? <Matrix /> : <Blobs blobs={blobs} />}
       <div className="not-found__content">
         <h1 ref={glitchRef}>404</h1>
-        {dark ? (
-          <p>
-            // I swear this page worked on my local machine.
-            <br />
-            Let's get you back home.
-          </p>
-        ) : (
-          <p>
-            Sorry. It seems like this page does not exist.
-            <br />
-            Let's route you back home.
-          </p>
-        )}
+        <p>
+          {getThemedText("notFoundTop")}
+          <br />
+          {getThemedText("notFoundBottom")}
+        </p>
         <ActionBtn to="/">Back to Homepage</ActionBtn>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import Switch from "react-switch"
 
-import { useTheme } from "@/contexts/theme/useTheme"
+import { useTheme } from "@/contexts/theme"
 import { useThemedGlitch } from "@/hooks/useThemedGlitch"
 import { useSticky } from "@/hooks/useSticky"
 
@@ -12,11 +12,6 @@ const headerLinks = [
   { to: "/projects", name: "Projects" },
   { to: "/about", name: "About" },
   { to: "/contact", name: "Contact" },
-  {
-    to: "https://buymeacoffee.com/lolotoster",
-    name: "Support",
-    blank: true,
-  },
 ]
 
 function HeaderLink({
@@ -44,7 +39,7 @@ function Header({
   stickyBg?: boolean
 }) {
   const { pathname } = useLocation()
-  const { dark, setDark } = useTheme()
+  const { dark, setDark, getThemedText } = useTheme()
   const { ref, isSticky } = useSticky()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -57,7 +52,7 @@ function Header({
         ></div>
         <div className="header__menu__inner">
           <div className="header__menu__top">
-            <Link to="/">{dark ? "loloToster" : "Leon M."}</Link>
+            <Link to="/">{getThemedText("longName")}</Link>
             <button
               className="header__menu__close"
               onClick={() => setMenuOpen(false)}
@@ -72,12 +67,7 @@ function Header({
             onClick={() => setMenuOpen(false)}
           >
             {headerLinks.map((l, i) => (
-              <Link
-                className="header__menu__btn"
-                to={l.to}
-                target={l.blank ? "_blank" : undefined}
-                key={i}
-              >
+              <Link className="header__menu__btn" to={l.to} key={i}>
                 <div
                   className={
                     "header__menu__btn__i" +
@@ -135,15 +125,10 @@ function Header({
               (dark ? "" : " light")
             }
           >
-            {dark ? "loloToster" : "Leon M."}
+            {getThemedText("longName")}
           </Link>
           {headerLinks.map((l, i) => (
-            <HeaderLink
-              to={l.to}
-              name={l.name}
-              target={l.blank ? "_blank" : undefined}
-              key={i}
-            />
+            <HeaderLink to={l.to} name={l.name} key={i} />
           ))}
           <Switch
             checked={dark}
