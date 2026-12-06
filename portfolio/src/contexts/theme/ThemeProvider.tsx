@@ -7,9 +7,14 @@ type ThemedText =
   | { dark: undefined; light: undefined; shared: string }
 
 function ThemeContextProvider(props: { children: React.ReactNode }) {
-  const [dark, setDark] = useState(
-    location.hostname === "localhost" || location.hostname === "lolotoster.com"
-  )
+  const [dark, setDark] = useState(() => {
+    if (typeof window === "undefined") return true
+
+    return (
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "lolotoster.com"
+    )
+  })
 
   useEffect(() => {
     document.body.classList.toggle("dark-theme", dark)
